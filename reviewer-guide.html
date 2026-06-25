@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realize Threads Analytics Reviewer Guide</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f7f8fa; line-height: 1.6; }
+    main { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0; }
+    article { background: #fff; border: 1px solid #d9e0e7; border-radius: 8px; padding: 26px; }
+    nav a { margin-right: 12px; color: #2b4f8f; }
+    h1 { line-height: 1.1; letter-spacing: 0; }
+    .callout { background: #f4f7fa; border-left: 4px solid #1d6f68; padding: 12px 14px; }
+    table { width: 100%; border-collapse: collapse; border: 1px solid #d9e0e7; margin: 12px 0 20px; }
+    th, td { text-align: left; border-bottom: 1px solid #d9e0e7; padding: 11px; vertical-align: top; }
+    th { background: #f4f7fa; }
+    tr:last-child td { border-bottom: 0; }
+    code { background: #eef3f5; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./index.html">Dashboard</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./data-deletion.html">Data deletion</a>
+    </nav>
+    <article>
+      <h1>Reviewer Guide</h1>
+      <p class="callout">This app is an internal content analytics tool for the Realize Threads account. The public dashboard is a sanitized review surface and does not expose raw third-party Threads content.</p>
+
+      <h2>Permission To Proof Map</h2>
+      <table>
+        <thead><tr><th>Permission</th><th>Purpose</th><th>Reviewer proof</th></tr></thead>
+        <tbody>
+          <tr><td><code>threads_basic</code></td><td>Identify the authenticated Realize Threads profile and read Realize-owned account data.</td><td><code>/api/status</code></td></tr>
+          <tr><td><code>threads_keyword_search</code></td><td>Search public startup-related Threads posts and produce anonymized aggregate patterns.</td><td><code>/api/keyword-demo</code></td></tr>
+          <tr><td><code>threads_manage_insights</code></td><td>Read insights only for Realize-owned posts.</td><td><code>/api/insights-demo</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Test Flow</h2>
+      <ol>
+        <li>Authorize the app with only <code>threads_basic</code>, <code>threads_keyword_search</code>, and <code>threads_manage_insights</code>.</li>
+        <li>Run or review a keyword search for startup-related terms such as "창업" or "창업지원사업".</li>
+        <li>Confirm that stored fields are limited to what is needed for deduplication and analysis: post ID, URL, short excerpt, source keyword, and timestamp.</li>
+        <li>Confirm that the public dashboard exports only aggregate counts and pattern tags.</li>
+        <li>Confirm that no automatic publishing, replies, likes, follows, DMs, or other engagement actions are performed.</li>
+        <li>Confirm that Realize-owned post insights are used only to improve manual content planning.</li>
+      </ol>
+
+      <h2>Permission Scope</h2>
+      <ul>
+        <li>Included: public keyword search, aggregate content analytics, Realize-owned post insights.</li>
+        <li>Excluded: automatic posting, reply automation, likes, follows, DMs, bulk resale of source data.</li>
+      </ul>
+
+      <h2>Public Marketing Use</h2>
+      <p>Realize may use anonymized, aggregated insights in marketing material, such as "startup keyword posts tend to generate replies when they use concrete founder pain points." Realize does not publish third-party account names, raw post text, screenshots, or source datasets as marketing material.</p>
+
+      <h2>Contact</h2>
+      <p>For reviewer or privacy questions, contact <a href="mailto:wlsgud0512@gmail.com">wlsgud0512@gmail.com</a>.</p>
+    </article>
+  </main>
+</body>
+</html>
