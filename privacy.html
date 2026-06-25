@@ -48,7 +48,7 @@
       </ul>
 
       <h2>Internal Storage and Retention</h2>
-      <p>Internal storage of public post metadata is used only for deduplication and aggregate analysis. Public post metadata, including post ID, URL, short text excerpt, source keyword, and collection timestamp, is retained for up to 90 days unless deletion is requested earlier. Aggregate statistics that contain no post-level identifiers may be retained indefinitely.</p>
+      <p>Internal storage of public post metadata is used only for deduplication, import quality checks, auditability of keyword-search results, and aggregate analysis. Public post metadata, including post ID, URL, short text excerpt, source keyword, and collection timestamp, is retained for up to 90 days unless deletion is requested earlier. The 90-day window lets Realize detect duplicate imports, validate trend calculations, and correct collection errors without building long-term user profiles or reselling source data. Aggregate statistics that contain no post-level identifiers may be retained indefinitely.</p>
       <p>This app uses the Threads API provided by Meta Platforms, Inc. and is designed to comply with Meta's Platform Terms and Developer Policies.</p>
 
       <h2>Data Deletion</h2>

@@ -34,7 +34,7 @@
         <thead><tr><th>Permission</th><th>Purpose</th><th>Reviewer proof</th></tr></thead>
         <tbody>
           <tr><td><code>threads_basic</code></td><td>Identify the authenticated Realize Threads profile and read Realize-owned account data.</td><td><code>/api/status</code></td></tr>
-          <tr><td><code>threads_keyword_search</code></td><td>Search public startup-related Threads posts and produce anonymized aggregate patterns.</td><td><code>/api/keyword-demo</code></td></tr>
+          <tr><td><code>threads_keyword_search</code></td><td>Search public Korean startup-founder keywords, such as 창업, 예비창업자, 창업지원사업, 사업계획서, MVP, and PMF, and convert results into anonymized aggregate content-planning patterns.</td><td><code>/api/keyword-demo</code></td></tr>
           <tr><td><code>threads_manage_insights</code></td><td>Read insights only for Realize-owned posts.</td><td><code>/api/insights-demo</code></td></tr>
         </tbody>
       </table>
@@ -42,7 +42,7 @@
       <h2>Test Flow</h2>
       <ol>
         <li>Authorize the app with only <code>threads_basic</code>, <code>threads_keyword_search</code>, and <code>threads_manage_insights</code>.</li>
-        <li>Run or review a keyword search for startup-related terms such as "창업" or "창업지원사업".</li>
+        <li>Run or review a keyword search for startup-founder terms such as "창업", "예비창업자", or "창업지원사업".</li>
         <li>Confirm that stored fields are limited to what is needed for deduplication and analysis: post ID, URL, short excerpt, source keyword, and timestamp.</li>
         <li>Confirm that the public dashboard exports only aggregate counts and pattern tags.</li>
         <li>Confirm that no automatic publishing, replies, likes, follows, DMs, or other engagement actions are performed.</li>
@@ -51,8 +51,8 @@
 
       <h2>Permission Scope</h2>
       <ul>
-        <li>Included: public keyword search, aggregate content analytics, Realize-owned post insights.</li>
-        <li>Excluded: automatic posting, reply automation, likes, follows, DMs, bulk resale of source data.</li>
+        <li>Included: narrowly scoped public keyword search for Korean startup-founder topics, aggregate content analytics, Realize-owned post insights.</li>
+        <li>Excluded: automatic posting, reply automation, likes, follows, DMs, user profiling, and bulk resale of source data.</li>
       </ul>
 
       <h2>Public Marketing Use</h2>
