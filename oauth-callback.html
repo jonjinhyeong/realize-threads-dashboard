@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realize Threads OAuth Callback</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f7f8fa; line-height: 1.6; }
+    main { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0; }
+    article { background: #fff; border: 1px solid #d9e0e7; border-radius: 8px; padding: 26px; }
+    nav a { margin-right: 12px; color: #2b4f8f; }
+    h1 { line-height: 1.1; letter-spacing: 0; }
+    code { background: #eef3f5; padding: 2px 5px; border-radius: 4px; }
+    .callout { background: #f4f7fa; border-left: 4px solid #1d6f68; padding: 12px 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./index.html">Dashboard</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./data-deletion.html">Data deletion</a>
+      <a href="./reviewer-guide.html">Reviewer guide</a>
+    </nav>
+    <article>
+      <h1>OAuth Callback</h1>
+      <p class="callout">This static page is used only as the OAuth redirect target for the Realize Threads Analytics review flow. It does not store tokens, cookies, or authorization codes.</p>
+      <p id="callback-status">Waiting for OAuth redirect parameters.</p>
+      <p>After authorization, the app owner exchanges the short-lived authorization code server-side in the local internal tool. Access tokens are never printed on this public page.</p>
+      <p>Contact <a href="mailto:wlsgud0512@gmail.com">wlsgud0512@gmail.com</a> for reviewer questions.</p>
+    </article>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const status = document.getElementById("callback-status");
+    if (params.has("code")) {
+      status.textContent = "OAuth authorization code received. The code is handled only by the app owner in the internal token exchange step.";
+    } else if (params.has("error")) {
+      status.textContent = "OAuth returned an error parameter. Please review the Meta authorization response.";
+    }
+  </script>
+</body>
+</html>
